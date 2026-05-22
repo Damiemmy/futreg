@@ -1,9 +1,14 @@
 from django.urls import path
-from . import views
+from .views import StudentRegisterView,AssignUserRole,HostRequestViewSet
+from rest_framework.routers import DefaultRouter
 
-from rest_framework import generics, permissions
-from .serializers import StudentRegisterSerializer
+router=DefaultRouter()
+router.register('roles',AssignUserRole,basename='roles')
+router.register('host-requests', HostRequestViewSet, basename='host-requests')
 
-class StudentRegisterView(generics.CreateAPIView):
-    serializer_class = StudentRegisterSerializer
-    permission_classes = [permissions.AllowAny]
+urlpatterns=[
+    path('register/',StudentRegisterView.as_view(), name='register'),
+]
+
+urlpatterns += router.urls
+

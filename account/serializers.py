@@ -1,5 +1,5 @@
 from rest_framework import serializers
-from core.models import User
+from core.models import User,HostRequest
 from core.constants import UserRole
 
 class StudentRegisterSerializer(serializers.ModelSerializer):
@@ -17,3 +17,11 @@ class StudentRegisterSerializer(serializers.ModelSerializer):
             role=UserRole.STUDENT
         )
         return user
+
+
+
+class HostRequestSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = HostRequest
+        fields = "__all__"
+        read_only_fields = ['user', 'status']
